@@ -31,14 +31,21 @@ TEXT_PLACEHOLDERS = (
 )
 
 
+DEFAULT_GITHUB_RAW_URL = (
+    "https://raw.githubusercontent.com/sunilsai8247/fedex-logistics-eda/"
+    "main/data/SCMS_Delivery_History_Dataset.csv"
+)
+
+
 def load_scms_dataset(
     csv_path: Optional[str] = None,
     candidate_paths: Iterable[str] = DEFAULT_CANDIDATE_PATHS,
+    github_raw_url: str = DEFAULT_GITHUB_RAW_URL,
 ) -> pd.DataFrame:
-    """Load the SCMS CSV dataset with safe fallback path resolution.
+    """Load the SCMS CSV dataset with local, GitHub raw URL, and Colab fallbacks.
 
     Raises:
-        FileNotFoundError: If no dataset file is found in the provided paths.
+        FileNotFoundError: If no dataset file is found or downloaded.
     """
     paths_to_try = [csv_path] if csv_path else []
     paths_to_try.extend(candidate_paths)
@@ -48,6 +55,13 @@ def load_scms_dataset(
             # keep_default_na=True parses literal 'N/A' into NaN; we audit
             # domain placeholder strings separately in audit_data_quality().
             return pd.read_csv(path, keep_default_na=True, low_memory=False)
+
+    # Automatic fallback: read directly from the public GitHub repository
+    if github_raw_url:
+        try:
+            return pd.read_csv(github_raw_url, keep_default_na=True, low_memory=False)
+        except Exception:
+            pass
 
     raise FileNotFoundError(
         "Could not locate SCMS_Delivery_History_Dataset.csv. Checked: "
