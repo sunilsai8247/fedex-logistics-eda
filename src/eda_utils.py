@@ -1,5 +1,7 @@
-"""Reusable data-cleaning, auditing, and EDA helper utilities for the
+"""Reusable data-cleaning, auditing, validation, and EDA helper utilities for the
 FedEx Logistics (SCMS Delivery History) analysis project.
+
+Author: K.SUNEEL SAI
 """
 
 from __future__ import annotations
@@ -234,3 +236,64 @@ def delivery_performance_table(
     )
     grouped = grouped.merge(delayed_only, on=group_col, how="left")
     return grouped.sort_values(by=["Delay_Rate_Pct", "Total_Shipments"], ascending=[False, False])
+
+
+def validate_scms_data(df: pd.DataFrame) -> pd.DataFrame:
+    """Run strict sanity and range checks on raw/wrangled SCMS shipment records.
+
+    Returns a summary table of anomaly counts and severity flags so impossible or
+    suspicious values (e.g., negative lead times, extreme weights, zero values) are
+    explicitly surfaced rather than silently passed into charts or models.
+    """
+    checks = []
+
+    def _add(name: str, mask: pd.Series, severity: str, note: str) -> None:
+        count = int(mask.fillna(False).sum())
+        checks.append(
+            {
+                "Check": name,
+                "Flagged_Rows": count,
+                "Pct_of_Data": round(100.0 * count / max(len(df), 1), 2),
+                "Severity": severity if count > 0 else "PASS",
+                "Notes": note,
+            }
+        )
+
+    if "Weight_kg_num" in df.columns:
+        _add("Weight < 0 kg", df["Weight_kg_num"] < 0, "ERROR", "Physical impossibility")
+        _add("Weight == 0 kg", df["Weight_kg_num"] == 0, "WARN", "Excluded from log plots and Freight/kg")
+        _add("Weight > 100,000 kg", df["Weight_kg_num"] > 100_000, "WARN", "Extreme outlier; verify bulk/entry typo")
+
+    if "Freight_USD_num" in df.columns:
+        _add("Freight Cost < 0 USD", df["Freight_USD_num"] < 0, "ERROR", "Negative freight charge")
+        _add("Freight Cost == 0 USD", df["Freight_USD_num"] == 0, "WARN", "Verify free/bundled freight")
+
+    if "Line Item Value" in df.columns:
+        _add("Line Item Value < 0 USD", df["Line Item Value"] < 0, "ERROR", "Negative commodity value")
+        _add("Line Item Value == 0 USD", df["Line Item Value"] == 0, "INFO", "Zero-value/ancillary or sample items")
+
+    if "Line Item Insurance (USD)" in df.columns:
+        _add("Insurance < 0 USD", df["Line Item Insurance (USD)"] < 0, "ERROR", "Negative insurance cost")
+        _add("Insurance == 0 USD", df["Line Item Insurance (USD)"] == 0, "INFO", "Self-insured or zero-value lines")
+
+    if "PO_to_Scheduled_Days" in df.columns:
+        _add(
+            "PO Sent > Scheduled Date (neg lead)",
+            df["PO_to_Scheduled_Days"] < 0,
+            "WARN",
+            "Likely retroactive PO entry; excluded from Q5 lead-time test",
+        )
+
+    if "Recording_Lag_Days" in df.columns:
+        _add(
+            "Recorded < Delivered Date (neg lag)",
+            df["Recording_Lag_Days"] < 0,
+            "WARN",
+            "Administrative entry anomaly",
+        )
+
+    if "ID" in df.columns:
+        _add("Duplicate IDs", df["ID"].duplicated(), "ERROR", "Primary key uniqueness check")
+
+    return pd.DataFrame(checks)
+
