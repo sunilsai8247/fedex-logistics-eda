@@ -1,5 +1,6 @@
 # How to Push This Project to GitHub & Save Executed Colab Outputs
 
+**Author:** K.SUNEEL SAI  
 Your project folder is ready at:
 `C:\Users\sunil\.gemini\antigravity\scratch\fedex_logistics_eda`
 
@@ -10,7 +11,7 @@ Your project folder is ready at:
 4. Click **Create repository**.
 
 ## Step 2: Push From PowerShell / Terminal
-Run these commands inside the project folder (replace `<your-username>` with your GitHub handle):
+Run these commands inside the project folder (for repository `https://github.com/sunilsai8247/fedex-logistics-eda`):
 
 ```powershell
 cd C:\Users\sunil\.gemini\antigravity\scratch\fedex_logistics_eda

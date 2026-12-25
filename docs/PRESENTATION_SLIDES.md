@@ -1,5 +1,6 @@
 # FedEx Logistics EDA — Slide Deck Outline (8 Slides, ~5.5 Min)
 
+**Presenter:** K.SUNEEL SAI  
 > Designed to accompany [VIDEO_PRESENTATION_SCRIPT.md](VIDEO_PRESENTATION_SCRIPT.md) for the **Video Presentation (20 pts) + Fluency (5 pts)** rubric (**25% of total grade**).
 
 ---
@@ -11,7 +12,7 @@
 - **Key Metrics Strip:**
   - **10,324** Shipments | **33** Columns | **\$1.63B** Commodity Value
   - **73** Vendors | **87** Manufacturing Sites | **20** UBM Charts
-- **Footer:** Presenter Name · GitHub: `https://github.com/sunilsai8247/fedex-logistics-eda`
+- **Footer:** **K.SUNEEL SAI** · GitHub: `https://github.com/sunilsai8247/fedex-logistics-eda`
 
 ---
 

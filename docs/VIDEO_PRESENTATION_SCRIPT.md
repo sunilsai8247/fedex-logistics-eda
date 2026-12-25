@@ -1,5 +1,6 @@
 # Video Presentation Script & Slide Guide (5–6 Minutes)
 
+**Presenter:** K.SUNEEL SAI  
 > **Why this matters:** In the project evaluation rubric, **Video Presentation (20 pts)** + **Fluency & Grammatical Accuracy (5 pts)** account for **25% of your total grade**.
 
 ---
@@ -21,7 +22,7 @@
 ## Word-for-Word Narration Script
 
 ### 1. Opening & Business Context *(0:00 – 0:30)*
-> "Hello everyone. Today I am presenting my Exploratory Data Analysis of the **SCMS Delivery History Dataset**, framed around **FedEx Logistics**. The dataset covers **10,324 global pharmaceutical shipments** across **33 columns** from **2006 to 2015**, representing **\$1.63 billion** in commodity value delivered to **43 countries**. My goal was to identify the key drivers of delivery delays, evaluate freight cost-efficiency, and provide actionable recommendations to optimize supply chain performance."
+> "Hello everyone, my name is **K. Suneel Sai**. Today I am presenting my Exploratory Data Analysis of the **SCMS Delivery History Dataset**, framed around **FedEx Logistics**. The dataset covers **10,324 global pharmaceutical shipments** across **33 columns** from **2006 to 2015**, representing **\$1.63 billion** in commodity value delivered to **43 countries**. My goal was to identify the key drivers of delivery delays, evaluate freight cost-efficiency, and provide actionable recommendations to optimize supply chain performance."
 
 ### 2. Data Quality & Wrangling *(0:30 – 1:15)*
 > "Before visualizing the data, I went beyond a standard null check and audited embedded text placeholders. While pandas initially shows missing values only in insurance, dosage, and shipment mode, thousands of records hide status strings inside numeric and date fields — such as `'Weight Captured Separately'`, `'Freight Included in Commodity Cost'`, `'N/A - From RDC'`, and **2,445 consolidated `'See ASN/DN'` cross-references**. Rather than dropping those rows and losing valuable shipment history, I preserved the raw columns, parsed mixed date formats safely, classified freight billing types, median-imputed the 287 blank insurance entries, and engineered KPIs like delivery delay days, lead time, and freight cost per kilogram."

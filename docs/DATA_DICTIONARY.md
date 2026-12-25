@@ -1,7 +1,8 @@
 # Data Dictionary — SCMS Delivery History Dataset
 
+**Author:** K.SUNEEL SAI  
 Source file: `data/SCMS_Delivery_History_Dataset.csv`  
-Dimensions: **10,324 rows × 33 columns** (2006–2015, 0 duplicate `ID`s)
+Dimensions: **10,324 rows × 33 columns** (`2006-05-02` to `2015-12-31`, 0 duplicate `ID`s)
 
 | # | Column Name | Type | Description | Special Values / Cleaning Notes |
 | :- | :--- | :--- | :--- | :--- |
